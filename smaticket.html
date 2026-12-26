@@ -7,40 +7,56 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#efefef;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;color:#222}
-#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:#fff;position:relative;overflow-x:hidden}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:#fff;position:relative;overflow-x:clip}
 .screen{display:none;min-height:100vh;min-height:100dvh}
 .screen.on{display:block}
 :root{--pink:#e5478e;--pink2:#ed5f9f;--pinkL:#fae6f0;--pinkD:#f1cbdb;--teal:#2d9bab;--blue:#0a6fd8;--gray:#a7afbb;--grayL:#dcdde2}
 
 /* ===== 一覧 ===== */
-.l-head{background:var(--pink2);color:#fff;padding:env(safe-area-inset-top) 0 0}
-.l-tabs{display:flex;justify-content:space-around;align-items:center;padding:10px 6px 12px;font-size:12px;font-weight:bold}
-.l-tabs div{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:20px}
-.l-tabs .cur{background:#fff;color:var(--pink2)}
-.l-sub{display:flex;background:#ebebeb}
-.l-sub div{flex:1;text-align:center;font-size:12px;padding:12px 0;color:#bbb;font-weight:bold}
-.l-sub div.cur{background:#fff;color:#222}
-.l-body{padding:8px 8px 120px;background:#fff;border-top:1px solid #ddd}
-.l-banner{background:var(--pink2);color:#fff;text-align:center;font-size:12px;font-weight:bold;padding:9px;border-radius:5px;margin:8px 0}
-.l-banner.gray{background:#8e8e8e;margin-top:22px}
-.l-card{border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.35);background:#fedced;margin-top:8px}
-.l-card .img{height:150px;position:relative;background:#7a7480 center/cover no-repeat;display:flex;align-items:flex-start}
-.l-card .img.def{background-image:radial-gradient(ellipse at 55% 25%,#c9c3d6 0,#8e86a3 30%,#4a4358 60%,#241f2d 100%)}
-.l-card .logo{margin:6px;background:#fff;color:var(--pink);font-weight:900;font-size:15px;padding:0 6px;letter-spacing:1px;border:1px dashed var(--pink)}
-.l-card .txt{padding:10px 14px 12px;font-size:12px}
-.l-card .txt b{display:block;font-size:14px;margin:4px 0}
-.l-card .go{background:var(--pink2);color:#fff;font-weight:bold;font-size:14px;padding:11px 16px;display:flex;align-items:center;gap:10px;cursor:pointer}
-.l-card .go .ar{margin-left:auto;font-size:18px}
+:root{--lp:#e073a8}
+.l-head{background:var(--lp);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 0 20px;position:sticky;top:0;z-index:12}
+.l-tabs{display:flex;justify-content:space-between;align-items:center;padding:0 14px 0 20px;font-size:14px;font-weight:bold;letter-spacing:.5px}
+.l-tabs div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.l-tabs div svg{width:20px;height:20px;flex:none}
+.l-tabs .cur{background:#fff;color:var(--lp);padding:0 18px;height:24px;border-radius:12px;box-sizing:content-box;margin:0 -2px}
+.l-sub{display:flex;background:#eee;position:sticky;top:var(--hh,60px);z-index:11;border-bottom:1px solid #c9c9c9}
+.l-sub div{flex:1;text-align:center;font-size:14px;padding:0;height:40px;line-height:40px;color:#b3b3b3;font-weight:bold;letter-spacing:.3px}
+.l-sub div.cur{background:#fff;color:#222;border-radius:0 0 0 0}
+.l-body{padding:0 8px 190px;background:#fff}
+.l-banner{background:#999;color:#fff;text-align:center;font-size:16px;font-weight:bold;height:30px;line-height:30px;border-radius:10px;margin:0 2px;position:sticky;top:calc(var(--hh,60px) + var(--sh,41px) + 8px);z-index:10;letter-spacing:.3px;box-shadow:0 0 0 8px #fff}
+.l-banner.pink{background:var(--lp)}
+.l-banner:first-child{margin-top:9px}
+.l-sec{padding-top:8px}
+.l-card{border-radius:13px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.3);background:#f7f7f7;margin:11px 0 14px;position:relative}
+.l-card .img{height:0;padding-top:50%;position:relative;background:#7a7480 center/cover no-repeat}
+.l-card .img.def{background-image:radial-gradient(ellipse 60% 40% at 78% 38%,rgba(210,200,235,.95) 0,rgba(150,140,185,.6) 45%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#bdb7ca 0%,#8f87a1 35%,#4a3f4d 62%,#1d1214 100%)}
+.l-card .logo{position:absolute;left:8px;top:8px;background:#fff;color:var(--lp);font-weight:900;font-size:19px;line-height:21px;padding:2px 7px;letter-spacing:2px;border:2px solid var(--lp);outline:2px solid #fff;outline-offset:-5px;box-shadow:inset 3px 0 0 #fff,inset -3px 0 0 #fff}
+.l-card .txt{padding:12px 10px 7px;color:#212121;font-feature-settings:"palt"}
+.l-card .yr{font-size:13px;line-height:16px;font-weight:500}
+.l-card .dt{font-size:38px;line-height:36px;font-weight:300;letter-spacing:-.5px;display:flex;align-items:baseline;gap:2px;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;margin-top:1px}
+.l-card .dt small{font-size:15px;font-weight:400;letter-spacing:0}
+.l-card .dt .sat{color:#5b81d8}
+.l-card .dt .sun{color:#e0524f}
+.l-card .dt .tm{font-size:16px;font-weight:600;margin-left:9px;letter-spacing:.2px;color:#212121}
+.l-card .nm{font-size:18px;line-height:22px;font-weight:700;margin-top:0;letter-spacing:.2px}
+.l-card .vn{font-size:14.5px;line-height:19px;margin-top:2px;font-weight:400}
+.l-card .go{background:var(--lp);color:#fff;font-weight:bold;font-size:19px;height:40px;padding:0 10px;display:flex;align-items:center;gap:12px;cursor:pointer;letter-spacing:1.5px}
+.l-card .go svg{width:22px;height:22px;flex:none}
+.l-card .go .ar{margin-left:auto;font-size:26px;font-weight:300;transform:scaleX(.6);line-height:1}
+.l-card.live{background:#fedced}
+.l-card.live .txt{background:#fedced}
 .l-card.used{filter:grayscale(1);opacity:.8}
-.l-empty{text-align:center;color:#999;font-size:13px;padding:40px 0}
-.fabs{position:fixed;left:0;right:0;bottom:56px;max-width:480px;margin:0 auto;display:flex;gap:8px;padding:0 8px;pointer-events:none}
-.fabs div{pointer-events:auto;flex:1;background:#fff;border:2px solid var(--pink2);color:var(--pink2);border-radius:22px;font-size:11px;font-weight:bold;text-align:center;padding:10px 4px;box-shadow:0 2px 5px rgba(0,0,0,.15)}
-.fabs div:first-child{background:var(--pink2);color:#fff}
-.bnav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:56px;background:#fff;border-top:1px solid #ddd;display:flex;font-size:10px;color:#222;padding-bottom:env(safe-area-inset-bottom)}
-.bnav div{flex:1;text-align:center;padding-top:8px}
-.bnav div i{display:block;font-style:normal;font-size:20px;line-height:22px}
-.bnav .bdg{position:relative}
-.bnav .bdg:after{content:attr(data-n);position:absolute;top:2px;left:55%;background:#e53935;color:#fff;border-radius:9px;font-size:9px;padding:1px 5px}
+.l-empty{text-align:center;color:#999;font-size:13px;padding:30px 0}
+.fabs{position:fixed;left:0;right:0;bottom:92px;max-width:480px;margin:0 auto;display:flex;gap:5px;padding:0 13px;pointer-events:none;z-index:20}
+.fabs div{pointer-events:auto;flex:1;background:#fff;border:2px solid var(--lp);color:var(--lp);border-radius:19px;font-size:14px;font-weight:bold;text-align:center;height:37px;display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 5px rgba(0,0,0,.18);line-height:1.15;letter-spacing:.3px}
+.fabs div:first-child{background:var(--lp);color:#fff;border-color:var(--lp)}
+.fabs div:last-child{font-size:12.5px}
+.bnav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:452px;margin:0 auto;height:62px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-radius:31px;box-shadow:0 2px 14px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.7);display:flex;font-size:11px;font-weight:600;color:#222;padding:4px;z-index:25}
+.bnav div{flex:1;text-align:center;padding-top:6px;border-radius:27px;position:relative}
+.bnav div.on{background:rgba(0,0,0,.09)}
+.bnav div i{display:block;font-style:normal;font-size:22px;line-height:24px;height:24px}
+.bnav div i svg{width:24px;height:24px}
+.bnav .bdg:after{content:attr(data-n);position:absolute;top:-1px;left:56%;background:#e53935;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;font-weight:bold;line-height:15px}
 
 /* ===== 詳細 ===== */
 .d-top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 0 10px 12px;border-bottom:1px solid #ddd;background:#fff;position:sticky;top:0;z-index:5}
@@ -139,15 +155,17 @@ html,body{margin:0;background:#efefef;font-family:-apple-system,BlinkMacSystemFo
 
   <!-- 一覧 -->
   <section class="screen on" id="sList">
-    <div class="l-head">
+    <div class="l-head" id="lHead">
       <div class="l-tabs">
-        <div>☰ 申込み履歴</div><div class="cur">🎫 スマチケ</div><div>▣ QRチケット</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="4" cy="6" r="1.2" fill="#fff"/><circle cx="4" cy="12" r="1.2" fill="#fff"/><circle cx="4" cy="18" r="1.2" fill="#fff"/><path d="M9 6h12M9 12h12M9 18h12"/></svg>申込み履歴</div>
+        <div class="cur"><svg viewBox="0 0 24 24" fill="none" stroke="#e073a8" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l9-4 9 4v9l-9 4-9-4z" transform="rotate(-8 12 12) scale(.9) translate(1.3 1.3)"/></svg>スマチケ</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg>QRチケット</div>
       </div>
     </div>
-    <div class="l-sub"><div class="cur" id="tabUnused">未使用</div><div id="tabUsed">使用済み・無効</div></div>
+    <div class="l-sub" id="lSub"><div class="cur" id="tabUnused">未使用</div><div id="tabUsed">使用済み・無効</div></div>
     <div class="l-body" id="listBody"></div>
-    <div class="fabs"><div>チケット更新 ↻</div><div>？よくある質問</div><div>⚠ 機種変更時の<br>チケット移行</div></div>
-    <div class="bnav"><div><i>⌂</i>ホーム</div><div><i>▦</i>ニュース</div><div><i>♡</i>お気に入り</div><div class="bdg" data-n="99+"><i>🔔</i>通知</div><div class="bdg" data-n="1"><i>🎫</i>チケット</div></div>
+    <div class="fabs"><div>チケット更新 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg></div><div>? よくある質問</div><div>⚠ 機種変更時の<br>チケット移行</div></div>
+    <div class="bnav"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></i>ホーム</div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></i>ニュース</div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></i>お気に入り</div><div class="bdg" data-n="99+"><i><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z M10 21h4"/></svg></i>通知</div><div class="on bdg" data-n="1"><i><svg viewBox="0 0 24 24" fill="#222"><path d="M3 9l9-4 9 4v8l-9 4-9-4z" transform="rotate(-10 12 12) scale(.85) translate(2 2)"/></svg></i>チケット</div></div>
   </section>
 
   <!-- 詳細 -->
@@ -177,7 +195,8 @@ html,body{margin:0;background:#efefef;font-family:-apple-system,BlinkMacSystemFo
 (function(){
   var DEF={name:'山田 太郎',title:'入館券',venue:'サンプル美術館',eventName:'サンプル美術館 入館券',price:'400',
     desc:'サンプル美術館 入館券\n2026年4月1日(水) ～ 2027年3月31日(水)\n開館時間:9:00～17:00\n※入館は閉館30分前までにお願いします\n※切離し無効\n※一回限り有効\n※払い戻し不可\n<営利目的の転売禁止>',
-    number:'1160000000000',count:'1',period:'期間中有効'};
+    number:'1160000000000',count:'1',period:'期間中有効',
+    past:'2026/12/2||サンプルフェス 2026|サンプルホール\n2025/11/22|15:00|サンプル祭 Vol.1 2025|サンプルアリーナ\n2024/11/5|18:45|サンプル番外編 ～サンプルサーキットへの道～ 第3回|サンプル会場 O-WEST\n2024/9/8||サンプルフェス 2024|サンプルホール／各ライブハウス会場'};
   function load(){
     var d={},k;
     try{ var m=location.hash.match(/share=([^&]+)/);
@@ -210,22 +229,49 @@ html,body{margin:0;background:#efefef;font-family:-apple-system,BlinkMacSystemFo
   }
 
   /* 一覧 */
+  function parsePast(t){
+    var out=[];
+    String(t||'').split(/\r?\n/).forEach(function(line){
+      line=line.trim(); if(!line) return;
+      var f=line.split('|'), m=(f[0]||'').trim().match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
+      if(!m) return;
+      out.push({y:+m[1],mo:+m[2],d:+m[3],time:(f[1]||'').trim(),name:(f[2]||'').trim(),venue:(f[3]||'').trim()});
+    });
+    return out;
+  }
+  function pastCard(e){
+    var wd=new Date(e.y,e.mo-1,e.d).getDay(), cls=wd===6?'sat':(wd===0?'sun':'');
+    return '<div class="l-card"><div class="img'+(IMG?'':' def')+'"'+(IMG?' style="background-image:url('+IMG+')"':'')+'><span class="logo">スマチケ</span></div>'+
+      '<div class="txt"><div class="yr">'+e.y+'年</div><div class="dt"><span>'+e.mo+'/'+e.d+'</span><small class="'+cls+'">('+W[wd]+')</small>'+(e.time?'<span class="tm">'+esc(e.time)+' 開演</span>':'')+'</div>'+
+      '<div class="nm">'+esc(e.name)+'</div><div class="vn">'+esc(e.venue)+'</div></div>'+
+      '<div class="go">'+TKSVG+'チケットはこちら<span class="ar">〉</span></div></div>';
+  }
+  var TKSVG='<svg viewBox="0 0 24 24"><g transform="rotate(-12 12 12)"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="#fff"/><path d="M15 7v10" stroke="#e073a8" stroke-width="1.4" stroke-dasharray="1.6 1.6"/></g></svg>';
   function renderList(){
     $('tabUnused').classList.toggle('cur',tab==='unused');
     $('tabUsed').classList.toggle('cur',tab==='used');
     var h='',showCard=(tab==='unused'?anyUnused():allUsed());
-    if(tab==='unused') h+='<div class="l-banner">入場できるチケット</div>';
+    if(tab==='unused'&&showCard) h+='<div class="l-banner pink">入場できるチケット</div>';
     if(showCard){
-      h+='<div class="l-card'+(tab==='used'?' used':'')+'" id="lCard"><div class="img'+(IMG?'':' def')+'"'+(IMG?' style="background-image:url('+IMG+')"':'')+'><span class="logo">スマチケ</span></div>'+
-         '<div class="txt">'+esc(D.period)+'<b>'+esc(D.eventName)+'</b>'+esc(D.venue)+'</div>'+
-         '<div class="go"><span>🎫</span>チケットはこちら<span class="ar">›</span></div></div>';
-    }else{
-      h+='<div class="l-empty">'+(tab==='unused'?'入場できるチケットはありません':'使用済みのチケットはありません')+'</div>';
+      h+='<div class="l-card live'+(tab==='used'?' used':'')+'" id="lCard"><div class="img'+(IMG?'':' def')+'"'+(IMG?' style="background-image:url('+IMG+')"':'')+'><span class="logo">スマチケ</span></div>'+
+         '<div class="txt"><div class="yr">'+esc(D.period)+'</div><div class="nm" style="margin-top:4px">'+esc(D.eventName)+'</div><div class="vn">'+esc(D.venue)+'</div></div>'+
+         '<div class="go">'+TKSVG+'チケットはこちら<span class="ar">〉</span></div></div>';
+    }else if(tab==='used'){
+      h+='<div class="l-empty">使用済みのチケットはありません</div>';
     }
-    if(tab==='unused') h+='<div class="l-banner gray">使用できないチケット</div><div style="height:150px;width:56%;margin:10px auto;background:#d8d8d8"></div>';
+    if(tab==='unused'){
+      h+='<div class="l-banner">使用できないチケット</div>';
+      var ps=parsePast(D.past); h+='<div class="l-sec">'+ps.map(pastCard).join('')+'</div>';
+    }
     $('listBody').innerHTML=h;
     var c=$('lCard'); if(c) c.querySelector('.go').onclick=function(){renderDetail();show('sDetail');};
+    setSticky();
   }
+  function setSticky(){
+    var r=document.documentElement.style;
+    r.setProperty('--hh',$('lHead').offsetHeight+'px'); r.setProperty('--sh',$('lSub').offsetHeight+'px');
+  }
+  window.addEventListener('resize',setSticky);
   $('tabUnused').onclick=function(){tab='unused';renderList();};
   $('tabUsed').onclick=function(){tab='used';renderList();};
 
