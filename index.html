@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマチケ入力（練習用）</title>
+<style>
+body{margin:0;background:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif;color:#222}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:18px;margin:6px 0 4px;color:#ed5f9f}
+p.s{font-size:12px;color:#777;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 4px}
+input,textarea{width:100%;font-size:16px;padding:9px;border:1px solid #ccc;border-radius:6px;background:#fff;font-family:inherit}
+textarea{min-height:150px}
+.btn{display:block;width:100%;text-align:center;border:none;border-radius:8px;font-size:16px;font-weight:bold;padding:13px;margin-top:12px;color:#fff;background:#ed5f9f;text-decoration:none}
+.btn.g{background:#fff;color:#ed5f9f;border:2px solid #ed5f9f}
+.btn.r{background:#fff;color:#888;border:1px solid #bbb;font-size:14px;font-weight:normal}
+small{color:#888;font-weight:normal}
+#msg{font-size:12px;color:#2a8;margin-top:8px;min-height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>スマチケ（練習用モック）</h1>
+  <p class="s">入力して「保存」→「GO」。保存した内容はこの端末のブラウザにだけ入ります。</p>
+
+  <label>名前 <small>(「様」は自動で付きます)</small></label>
+  <input id="name" value="山田 太郎">
+  <label>イベント名 <small>(一覧・詳細の上部に出ます)</small></label>
+  <input id="eventName" value="サンプル美術館 入館券">
+  <label>会場名</label>
+  <input id="venue" value="サンプル美術館">
+  <label>券種名 <small>(各券の中に出ます)</small></label>
+  <input id="title" value="入館券">
+  <label>価格 <small>(数字のみ)</small></label>
+  <input id="price" value="400" inputmode="numeric">
+  <label>有効期間の表示</label>
+  <input id="period" value="期間中有効">
+  <label>チケット番号</label>
+  <input id="number" value="1160000000000">
+  <label>枚数 <small>(1〜10)</small></label>
+  <input id="count" value="1" inputmode="numeric">
+  <label>注意書き(詳細ページの説明文)</label>
+  <textarea id="desc"></textarea>
+  <label>一覧のカード画像 <small>(任意・この端末のみ)</small></label>
+  <input id="img" type="file" accept="image/*">
+
+  <button class="btn" id="save">保存</button>
+  <a class="btn g" id="go" href="smaticket.html">GO（一覧から開く）</a>
+  <a class="btn g" id="go2" href="smaticket.html?open=1">GO（詳細画面から開く）</a>
+  <button class="btn g" id="share">共有リンクをコピー</button>
+  <button class="btn r" id="reset">使用済みを未使用に戻す</button>
+  <div id="msg"></div>
+</div>
+<script>
+(function(){
+  var K=['name','eventName','venue','title','price','period','number','count','desc'];
+  var $=function(i){return document.getElementById(i);};
+  var DESC='サンプル美術館 入館券\n2026年4月1日(水) ～ 2027年3月31日(水)\n開館時間:9:00～17:00\n※入館は閉館30分前までにお願いします\n※切離し無効\n※一回限り有効\n※払い戻し不可\n<営利目的の転売禁止>';
+  var d={}; try{ d=JSON.parse(localStorage.getItem('smaData')||'{}'); }catch(e){}
+  K.forEach(function(k){ if(d[k]!=null&&d[k]!=='') $(k).value=d[k]; });
+  if(!$('desc').value) $('desc').value=DESC;
+  function msg(t){ $('msg').textContent=t; }
+  function collect(){ var o={}; K.forEach(function(k){o[k]=$(k).value;}); return o; }
+  $('save').onclick=function(){
+    try{ localStorage.setItem('smaData',JSON.stringify(collect())); localStorage.setItem('smaUsed','[]'); localStorage.setItem('smaUsedAt',''); msg('保存しました(使用済みもリセット)'); }
+    catch(e){ msg('保存できませんでした'); }
+  };
+  $('img').onchange=function(){
+    var f=this.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        var w=Math.min(900,im.width), h=Math.round(im.height*w/im.width);
+        var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h);
+        try{ localStorage.setItem('smaImage',c.toDataURL('image/jpeg',.8)); msg('画像を保存しました'); }catch(e){ msg('画像が大きすぎて保存できませんでした'); }
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  $('reset').onclick=function(){ localStorage.setItem('smaUsed','[]'); localStorage.setItem('smaUsedAt',''); msg('未使用に戻しました'); };
+  $('share').onclick=function(){
+    var j=btoa(unescape(encodeURIComponent(JSON.stringify(collect())))).replace(/\+/g,'-').replace(/\//g,'_');
+    var u=new URL('smaticket.html',location.href); u.hash='share='+j;
+    var s=u.toString();
+    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){msg('共有リンクをコピーしました(画像は含まれません)');},function(){ prompt('このリンクをコピー',s); });
+  };
+})();
+</script>
+</body>
+</html>

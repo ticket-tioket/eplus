@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>スマチケ（練習用モック）</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#efefef;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;color:#222}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:#fff;position:relative;overflow-x:hidden}
+.screen{display:none;min-height:100vh;min-height:100dvh}
+.screen.on{display:block}
+:root{--pink:#e5478e;--pink2:#ed5f9f;--pinkL:#fae6f0;--pinkD:#f1cbdb;--teal:#2d9bab;--blue:#0a6fd8;--gray:#a7afbb;--grayL:#dcdde2}
+
+/* ===== 一覧 ===== */
+.l-head{background:var(--pink2);color:#fff;padding:env(safe-area-inset-top) 0 0}
+.l-tabs{display:flex;justify-content:space-around;align-items:center;padding:10px 6px 12px;font-size:12px;font-weight:bold}
+.l-tabs div{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:20px}
+.l-tabs .cur{background:#fff;color:var(--pink2)}
+.l-sub{display:flex;background:#ebebeb}
+.l-sub div{flex:1;text-align:center;font-size:12px;padding:12px 0;color:#bbb;font-weight:bold}
+.l-sub div.cur{background:#fff;color:#222}
+.l-body{padding:8px 8px 120px;background:#fff;border-top:1px solid #ddd}
+.l-banner{background:var(--pink2);color:#fff;text-align:center;font-size:12px;font-weight:bold;padding:9px;border-radius:5px;margin:8px 0}
+.l-banner.gray{background:#8e8e8e;margin-top:22px}
+.l-card{border-radius:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.35);background:#fedced;margin-top:8px}
+.l-card .img{height:150px;position:relative;background:#7a7480 center/cover no-repeat;display:flex;align-items:flex-start}
+.l-card .img.def{background-image:radial-gradient(ellipse at 55% 25%,#c9c3d6 0,#8e86a3 30%,#4a4358 60%,#241f2d 100%)}
+.l-card .logo{margin:6px;background:#fff;color:var(--pink);font-weight:900;font-size:15px;padding:0 6px;letter-spacing:1px;border:1px dashed var(--pink)}
+.l-card .txt{padding:10px 14px 12px;font-size:12px}
+.l-card .txt b{display:block;font-size:14px;margin:4px 0}
+.l-card .go{background:var(--pink2);color:#fff;font-weight:bold;font-size:14px;padding:11px 16px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.l-card .go .ar{margin-left:auto;font-size:18px}
+.l-card.used{filter:grayscale(1);opacity:.8}
+.l-empty{text-align:center;color:#999;font-size:13px;padding:40px 0}
+.fabs{position:fixed;left:0;right:0;bottom:56px;max-width:480px;margin:0 auto;display:flex;gap:8px;padding:0 8px;pointer-events:none}
+.fabs div{pointer-events:auto;flex:1;background:#fff;border:2px solid var(--pink2);color:var(--pink2);border-radius:22px;font-size:11px;font-weight:bold;text-align:center;padding:10px 4px;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.fabs div:first-child{background:var(--pink2);color:#fff}
+.bnav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:56px;background:#fff;border-top:1px solid #ddd;display:flex;font-size:10px;color:#222;padding-bottom:env(safe-area-inset-bottom)}
+.bnav div{flex:1;text-align:center;padding-top:8px}
+.bnav div i{display:block;font-style:normal;font-size:20px;line-height:22px}
+.bnav .bdg{position:relative}
+.bnav .bdg:after{content:attr(data-n);position:absolute;top:2px;left:55%;background:#e53935;color:#fff;border-radius:9px;font-size:9px;padding:1px 5px}
+
+/* ===== 詳細 ===== */
+.d-top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 0 10px 12px;border-bottom:1px solid #ddd;background:#fff;position:sticky;top:0;z-index:5}
+.d-back{color:#369ba0;font-size:22px;cursor:pointer;padding:0 8px}
+.d-enter{background:var(--pink);color:#fff;font-size:15px;font-weight:bold;padding:9px 22px 9px 20px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);cursor:pointer;margin-right:2px}
+.d-wrap{padding:12px 10px 40px;background:#fff}
+.d-head{background:#f8f8f8;border-radius:8px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.2);font-size:12px;margin-bottom:12px}
+.d-head b{display:block;font-size:14px;margin:3px 0}
+.d-card{border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-bottom:14px;background:var(--pinkL)}
+.d-bar{background:var(--pink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:16px;font-weight:bold;letter-spacing:1px}
+.d-bar small{font-size:11px;font-weight:normal;letter-spacing:0}
+.d-main{padding:12px;display:flex;gap:14px;position:relative}
+.d-ico{width:60px;height:60px;border-radius:50%;background:var(--pink);position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.d-ico svg{width:34px}
+.d-ico .bd{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#fff;border:1.5px solid var(--pink);color:var(--pink);font-size:10px;font-weight:bold;padding:0 5px;border-radius:3px;white-space:nowrap}
+.d-info{flex:1;font-size:15px;font-weight:bold;position:relative;min-height:70px}
+.d-info .pr{font-size:13px;font-weight:normal;position:absolute;bottom:0}
+.d-share{margin:2px 12px 12px;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--blue);border-radius:6px;background:#fff;color:var(--blue);font-weight:bold;font-size:13px;padding:5px 12px}
+.d-desc{border-top:1.5px dashed #bbb;background:var(--pinkD);padding:10px 12px;font-size:11.5px;line-height:1.55;white-space:pre-wrap}
+.d-link{color:var(--blue);font-weight:bold;display:block;margin-top:2px}
+.d-foot{background:var(--pinkD);border-top:1px solid #d9a9c0;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.d-foot .no{color:var(--blue);font-weight:bold}
+.d-foot .chev{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:24px;font-size:12px;flex:none}
+.d-card.used{background:var(--grayL)}
+.d-card.used .d-bar{background:var(--gray)}
+.d-card.used .d-ico{background:var(--gray)}
+.d-card.used .d-ico .bd{border-color:var(--gray);color:var(--gray)}
+.d-card.used .d-desc,.d-card.used .d-foot{background:var(--grayL);border-color:#c5c6cc}
+.d-card.used .d-desc{border-top-color:#aaa}
+.stamp{position:absolute;right:10px;top:12px;border:3px solid #d8242c;color:#d8242c;font-weight:900;font-size:19px;padding:2px 10px;border-radius:5px;transform:rotate(-10deg);box-shadow:inset 0 0 0 1.5px #d8242c;letter-spacing:2px;background:rgba(255,255,255,.35)}
+
+/* ===== 入場画面 ===== */
+.e-top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px 10px;font-size:15px;background:#fff}
+.e-top .n{color:#333}
+.e-top .n b{font-weight:normal;color:#aaa}
+.e-top .n.on b{color:var(--pink)}
+.e-top .x{font-size:26px;color:#aaa;cursor:pointer;line-height:1;padding:0 4px}
+.e-clock{background:var(--teal);color:#fff;text-align:center;font-weight:bold;font-size:14px;padding:5px 0;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+.e-list{padding:8px 6px;background:#fff;min-height:60vh}
+.e-card{margin-bottom:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+.e-upper{height:114px;position:relative;overflow:hidden;background:#fff;text-align:center}
+.e-upper .valid{font-weight:bold;font-size:15px;padding-top:9px}
+.stars{display:flex;justify-content:space-around;padding:12px 60px 0}
+.star{width:34px;height:34px;border-radius:50%;background:#88f77a;display:flex;align-items:center;justify-content:center;animation:pulse 1.6s ease-in-out infinite}
+.star:nth-child(2){animation-delay:.4s}
+.star svg{width:20px;animation:spin 2.4s linear infinite}
+@keyframes pulse{50%{transform:scale(1.14);background:#a8ff9b}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.e-venue{position:absolute;left:10px;bottom:8px;text-align:left;font-size:11px;line-height:1.35}
+.e-venue b{display:block;font-size:11.5px}
+.e-lower{border-top:1.5px dashed #999;padding:0 0 12px;background:#fff;color:var(--pink)}
+.e-card.sel .e-lower{background:var(--pink);color:#fff}
+.e-nm{font-size:16px;font-weight:bold;letter-spacing:2px;padding:8px 10px 5px;margin:0 6px;border-bottom:1px solid #ccc}
+.e-card.sel .e-nm{border-bottom-color:#fff}
+.e-nm{color:#222}
+.e-card.sel .e-nm{color:#fff}
+.e-row{display:flex;gap:14px;padding:10px 12px 0;font-weight:bold;font-size:15px}
+.e-chk{width:44px;height:44px;border-radius:50%;border:3px solid #f0a6c6;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.e-chk svg{width:24px}
+.e-card.sel .e-chk{border-color:#fff}
+.e-tn{color:var(--pink)}
+.e-card.sel .e-tn{color:#fff}
+/* GATE */
+.gate{position:absolute;inset:0;background:#8ab974;overflow:hidden;z-index:2;touch-action:pan-y}
+.gate .slider{position:absolute;inset:0;background:#00439f;display:flex;align-items:center;justify-content:space-between;padding:0 34px;will-change:transform}
+.gate .ar{width:0;height:0;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.gate .ar.l{border-right:30px solid #2b637d;margin-right:-3px}
+.gate .ar.r{border-left:30px solid #2b637d}
+.gate .ar.l+.ar.l,.gate .ar.r+.ar.r{margin-left:-2px}
+.gate.arm .ar.r{border-left-color:#ffe92c}
+.gate .arw{display:flex}
+.gate .t{font-family:Impact,"Arial Black",sans-serif;font-weight:900;font-size:34px;color:#0f78e0;text-decoration:underline;letter-spacing:1px}
+.tip{position:fixed;top:calc(env(safe-area-inset-top) + 38px);left:10px;background:#e9e432;color:#d8241c;font-weight:bold;font-size:15px;line-height:1.45;padding:8px 14px;z-index:20;display:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tip.on{display:block}
+.done{position:absolute;inset:0;background:#d63e66;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:3;opacity:1;transition:opacity .5s}
+.done.out{opacity:0;pointer-events:none}
+.e-card.used .e-lower{background:var(--pink);color:#fff}
+.e-card.used .e-nm{color:#fff;border-bottom-color:#fff}
+.e-card.used .e-usedbody{display:block}
+.e-usedbody{display:none;background:var(--grayL);padding:12px 12px 12px;position:relative;min-height:120px;color:#222}
+.e-usedbody .d-ico{background:var(--gray);width:44px;height:44px}
+.e-usedbody .d-ico .bd{font-size:8px;bottom:-8px}
+.e-usedbody .d-ico svg{width:26px}
+.e-usedbody .row{display:flex;gap:16px;font-weight:bold;font-size:15px}
+.e-usedbody .d-ico .bd{border-color:var(--gray);color:var(--gray)}
+.e-usedbody .dt{margin-top:26px;font-size:12px}
+.e-card.used .e-row{display:none}
+.e-card.used .e-lower{padding-bottom:0}
+.e-card.used .e-nm{padding-bottom:7px;border-bottom:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:8px 14px;border-radius:16px;display:none;z-index:30}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 一覧 -->
+  <section class="screen on" id="sList">
+    <div class="l-head">
+      <div class="l-tabs">
+        <div>☰ 申込み履歴</div><div class="cur">🎫 スマチケ</div><div>▣ QRチケット</div>
+      </div>
+    </div>
+    <div class="l-sub"><div class="cur" id="tabUnused">未使用</div><div id="tabUsed">使用済み・無効</div></div>
+    <div class="l-body" id="listBody"></div>
+    <div class="fabs"><div>チケット更新 ↻</div><div>？よくある質問</div><div>⚠ 機種変更時の<br>チケット移行</div></div>
+    <div class="bnav"><div><i>⌂</i>ホーム</div><div><i>▦</i>ニュース</div><div><i>♡</i>お気に入り</div><div class="bdg" data-n="99+"><i>🔔</i>通知</div><div class="bdg" data-n="1"><i>🎫</i>チケット</div></div>
+  </section>
+
+  <!-- 詳細 -->
+  <section class="screen" id="sDetail">
+    <div class="d-top"><span class="d-back" id="dBack">‹</span><span class="d-enter" id="dEnter">入場画面に進む</span></div>
+    <div class="d-wrap" id="dWrap"></div>
+  </section>
+
+  <!-- 入場 -->
+  <section class="screen" id="sEntry">
+    <div class="e-top"><span class="n" id="eCount"></span><span class="x" id="eClose">×</span></div>
+    <div class="e-clock" id="eClock"></div>
+    <div class="e-list" id="eList"></div>
+  </section>
+
+  <div class="tip" id="tip">スライドすると使用済になります。<br>使用済チケットは、入場・再発行不可</div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#fff"/></symbol>
+  <symbol id="chk" viewBox="0 0 24 24"><path d="M3.5 12.5l5.2 5.2L20.5 5.8" fill="none" stroke="#e5478e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tk" viewBox="0 0 40 24"><path d="M2 3h30l-2 3 3 3-2 3 3 3-2 3 2 3H2z" fill="#fff"/></symbol>
+</defs></svg>
+
+<script>
+(function(){
+  var DEF={name:'山田 太郎',title:'入館券',venue:'サンプル美術館',eventName:'サンプル美術館 入館券',price:'400',
+    desc:'サンプル美術館 入館券\n2026年4月1日(水) ～ 2027年3月31日(水)\n開館時間:9:00～17:00\n※入館は閉館30分前までにお願いします\n※切離し無効\n※一回限り有効\n※払い戻し不可\n<営利目的の転売禁止>',
+    number:'1160000000000',count:'1',period:'期間中有効'};
+  function load(){
+    var d={},k;
+    try{ var m=location.hash.match(/share=([^&]+)/);
+      if(m){ var j=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))); localStorage.setItem('smaData',j);} }catch(e){}
+    try{ d=JSON.parse(localStorage.getItem('smaData')||'{}'); }catch(e){ d={}; }
+    for(k in DEF) if(d[k]==null||d[k]==='') d[k]=DEF[k];
+    d.count=Math.max(1,Math.min(10,parseInt(d.count,10)||1));
+    return d;
+  }
+  var D=load();
+  var IMG=''; try{ IMG=localStorage.getItem('smaImage')||''; }catch(e){}
+  var used=[]; try{ used=JSON.parse(localStorage.getItem('smaUsed')||'[]'); }catch(e){}
+  while(used.length<D.count) used.push(0);
+  used=used.slice(0,D.count);
+  var usedAt=''; try{ usedAt=localStorage.getItem('smaUsedAt')||''; }catch(e){}
+  function save(){ try{ localStorage.setItem('smaUsed',JSON.stringify(used)); localStorage.setItem('smaUsedAt',usedAt);}catch(e){} }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var $=function(id){return document.getElementById(id);};
+  var W=['日','月','火','水','木','金','土'];
+  function p2(n){return (n<10?'0':'')+n;}
+  var allUsed=function(){return used.every(function(u){return u;});};
+  var anyUnused=function(){return used.some(function(u){return !u;});};
+  var tab='unused';
+
+  function show(id){
+    ['sList','sDetail','sEntry'].forEach(function(s){$(s).classList.toggle('on',s===id);});
+    window.scrollTo(0,0);
+    if(id==='sEntry') startClock(); else stopClock();
+    if(id!=='sEntry') $('tip').classList.remove('on');
+  }
+
+  /* 一覧 */
+  function renderList(){
+    $('tabUnused').classList.toggle('cur',tab==='unused');
+    $('tabUsed').classList.toggle('cur',tab==='used');
+    var h='',showCard=(tab==='unused'?anyUnused():allUsed());
+    if(tab==='unused') h+='<div class="l-banner">入場できるチケット</div>';
+    if(showCard){
+      h+='<div class="l-card'+(tab==='used'?' used':'')+'" id="lCard"><div class="img'+(IMG?'':' def')+'"'+(IMG?' style="background-image:url('+IMG+')"':'')+'><span class="logo">スマチケ</span></div>'+
+         '<div class="txt">'+esc(D.period)+'<b>'+esc(D.eventName)+'</b>'+esc(D.venue)+'</div>'+
+         '<div class="go"><span>🎫</span>チケットはこちら<span class="ar">›</span></div></div>';
+    }else{
+      h+='<div class="l-empty">'+(tab==='unused'?'入場できるチケットはありません':'使用済みのチケットはありません')+'</div>';
+    }
+    if(tab==='unused') h+='<div class="l-banner gray">使用できないチケット</div><div style="height:150px;width:56%;margin:10px auto;background:#d8d8d8"></div>';
+    $('listBody').innerHTML=h;
+    var c=$('lCard'); if(c) c.querySelector('.go').onclick=function(){renderDetail();show('sDetail');};
+  }
+  $('tabUnused').onclick=function(){tab='unused';renderList();};
+  $('tabUsed').onclick=function(){tab='used';renderList();};
+
+  /* 詳細 */
+  function icoSvg(){return '<svg viewBox="0 0 40 24"><use href="#tk"/></svg>';}
+  function renderDetail(){
+    var h='<div class="d-head">'+esc(D.period)+'<b>'+esc(D.eventName)+'</b>'+esc(D.venue)+'</div>';
+    for(var i=0;i<D.count;i++){
+      var u=used[i];
+      h+='<div class="d-card'+(u?' used':'')+'"><div class="d-bar"><span>'+esc(D.name)+' 様</span><small>'+(i+1)+'枚目</small></div>'+
+        '<div class="d-main"><div class="d-ico">'+icoSvg()+'<span class="bd">'+(u?'入場済':'未使用')+'</span></div>'+
+        '<div class="d-info">'+esc(D.title)+'<div class="pr">¥'+esc(D.price)+'(税込)</div></div>'+(u?'<span class="stamp">使用済</span>':'')+'</div>'+
+        (u?'':'<div class="d-share">⇪ 同行者へ分配する</div>')+
+        '<div class="d-desc">'+esc(D.desc)+'<span class="d-link">チケット裏面情報 ›</span></div>'+
+        '<div class="d-foot"><div><span class="no">チケット番号: '+esc(D.number)+'</span>'+(u?'<br>使用日時: '+esc(usedAt):'')+'</div><span class="chev">︿</span></div></div>';
+    }
+    $('dWrap').innerHTML=h;
+  }
+  $('dBack').onclick=function(){renderList();show('sList');};
+  $('dEnter').onclick=function(){ if(!anyUnused()){toast('すべて使用済みです');} sel=[]; renderEntry(); show('sEntry'); };
+
+  /* 入場 */
+  var sel=[], raf=0;
+  function startClock(){
+    stopClock();
+    (function tick(){
+      var n=new Date();
+      $('eClock').textContent=n.getFullYear()+'/'+p2(n.getMonth()+1)+'/'+p2(n.getDate())+' ('+W[n.getDay()]+') '+p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds())+'.'+p2(Math.floor(n.getMilliseconds()/10));
+      raf=requestAnimationFrame(tick);
+    })();
+  }
+  function stopClock(){ if(raf) cancelAnimationFrame(raf); raf=0; }
+  function starHtml(){return '<div class="star"><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>';}
+  function renderEntry(){
+    var h='';
+    for(var i=0;i<D.count;i++){
+      var u=used[i], s=!u&&sel.indexOf(i)>=0;
+      h+='<div class="e-card'+(s?' sel':'')+(u?' used':'')+'" data-i="'+i+'">'+
+        '<div class="e-upper"><div class="valid">'+esc(D.period)+'</div><div class="stars">'+starHtml()+starHtml()+'</div>'+
+        '<div class="e-venue"><b>'+esc(D.venue)+'</b>'+esc(D.eventName)+'</div></div>'+
+        '<div class="e-lower"><div class="e-nm">'+esc(D.name)+' 様</div>'+
+        '<div class="e-row"><div class="e-chk"><svg viewBox="0 0 24 24"><use href="#chk"/></svg></div><div class="e-tn">'+esc(D.title)+'</div></div></div>'+
+        '<div class="e-usedbody"><div class="row"><div class="d-ico">'+icoSvg()+'<span class="bd">入場済</span></div><div>'+esc(D.title)+'</div></div>'+
+        '<span class="stamp">使用済</span><div class="dt">使用日時: '+esc(usedAt)+'</div></div></div>';
+    }
+    $('eList').innerHTML=h;
+    updateCount();
+    Array.prototype.forEach.call($('eList').querySelectorAll('.e-card'),function(c){
+      var i=+c.getAttribute('data-i');
+      if(used[i]) return;
+      c.addEventListener('click',function(ev){
+        if(c.querySelector('.gate')) return;
+        var k=sel.indexOf(i); if(k>=0) sel.splice(k,1); else sel.push(i);
+        refreshSel();
+      });
+    });
+    refreshSel(true);
+  }
+  function updateCount(){
+    var n=sel.length, total=D.count;
+    var el=$('eCount'); el.className='n'+(n>0?' on':'');
+    el.innerHTML='<b>'+n+'/'+total+'</b>枚 選択中';
+  }
+  function refreshSel(first){
+    updateCount();
+    Array.prototype.forEach.call($('eList').querySelectorAll('.e-card'),function(c){
+      var i=+c.getAttribute('data-i'), s=sel.indexOf(i)>=0&&!used[i];
+      c.classList.toggle('sel',s);
+      var g=c.querySelector('.gate');
+      if(s&&!g) addGate(c);
+      if(!s&&g) g.remove();
+    });
+    $('tip').classList.toggle('on',sel.length>0);
+  }
+  function addGate(card){
+    var upper=card.querySelector('.e-upper');
+    var g=document.createElement('div'); g.className='gate';
+    g.innerHTML='<div class="slider"><div class="arw"><i class="ar l"></i><i class="ar l"></i></div><span class="t">GATE</span><div class="arw"><i class="ar r"></i><i class="ar r"></i></div></div>';
+    upper.appendChild(g);
+    var sl=g.querySelector('.slider'), x0=0, dx=0, drag=false, w=0;
+    g.addEventListener('click',function(e){e.stopPropagation();});
+    function pt(e){return (e.touches?e.touches[0]:e).clientX;}
+    function down(e){drag=true;x0=pt(e);dx=0;w=g.clientWidth;sl.style.transition='none';g.classList.add('arm');}
+    function move(e){ if(!drag) return; dx=pt(e)-x0; sl.style.transform='translateX('+dx+'px)'; if(e.cancelable&&Math.abs(dx)>6) e.preventDefault(); }
+    function up(){ if(!drag) return; drag=false; g.classList.remove('arm');
+      if(Math.abs(dx)>w*0.4){ sl.style.transition='transform .2s'; sl.style.transform='translateX('+(dx>0?w:-w)+'px)'; setTimeout(complete,180); }
+      else{ sl.style.transition='transform .25s'; sl.style.transform='translateX(0)'; } }
+    g.addEventListener('touchstart',down,{passive:true});
+    g.addEventListener('touchmove',move,{passive:false});
+    g.addEventListener('touchend',up);
+    g.addEventListener('mousedown',down);
+    window.addEventListener('mousemove',move);
+    window.addEventListener('mouseup',up);
+  }
+  function complete(){
+    var n=new Date();
+    usedAt=n.getFullYear()+'/'+p2(n.getMonth()+1)+'/'+p2(n.getDate())+'('+W[n.getDay()]+') '+p2(n.getHours())+':'+p2(n.getMinutes());
+    var done=sel.slice(); done.forEach(function(i){used[i]=1;}); save();
+    $('tip').classList.remove('on');
+    var cnt=done.length; sel=[];
+    done.forEach(function(i){
+      var c=$('eList').querySelector('.e-card[data-i="'+i+'"]'); if(!c) return;
+      var g=c.querySelector('.gate'); if(g) g.remove();
+      var up=c.querySelector('.e-upper');
+      var d=document.createElement('div'); d.className='done'; d.textContent=cnt+'枚使用しました'; up.appendChild(d);
+      setTimeout(function(){d.classList.add('out');},1400);
+      setTimeout(function(){d.remove();},2000);
+      c.classList.remove('sel'); c.classList.add('used');
+      c.querySelector('.e-usedbody .dt').textContent='使用日時: '+usedAt;
+    });
+    updateCount();
+  }
+  $('eClose').onclick=function(){ sel=[]; renderDetail(); show('sDetail'); };
+
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},1800);}
+
+  /* ?open=1 で入場画面から直接開く */
+  renderList();
+  if(/[?&]open=1(&|$)/.test(location.search)){ renderDetail(); show('sDetail'); }
+})();
+</script>
+</body>
+</html>
